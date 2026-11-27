@@ -185,23 +185,25 @@ test('uniqueSeriesCount counts unique series keys', () => {
   assert.equal(uniqueSeriesCount(songs), 2)
 })
 
-test('filterAndSortSongs can sort by last updated timestamp', () => {
-  const withUpdatedAt = [
-    { ...songs[0], sungAt: '2026-02-01T10:00:00.000Z' },
-    { ...songs[1], sungAt: null },
-    { ...songs[2], sungAt: '2026-02-02T10:00:00.000Z' },
-  ]
+const withUpdatedAt = [
+  { ...songs[0], sungAt: '2026-02-01T10:00:00.000Z' },
+  { ...songs[1], sungAt: null },
+  { ...songs[2], sungAt: '2026-02-02T10:00:00.000Z' },
+]
 
-  const result = filterAndSortSongs({
+const sortIds = (sortMode) =>
+  filterAndSortSongs({
     songs: withUpdatedAt,
     filter: 'all',
     typeFilter: 'all',
     searchText: '',
-    sortMode: 'updated',
-  })
+    sortMode,
+  }).map((song) => song.id)
 
-  assert.deepEqual(
-    result.map((song) => song.id),
-    ['a_ed_1', 'b_ed_1', 'a_op_1'],
-  )
+test('filterAndSortSongs sorts by last updated timestamp (desc, unupdated last)', () => {
+  assert.deepEqual(sortIds('updatedDesc'), ['a_ed_1', 'b_ed_1', 'a_op_1'])
+})
+
+test('filterAndSortSongs sorts by last updated timestamp (asc, unupdated last)', () => {
+  assert.deepEqual(sortIds('updatedAsc'), ['b_ed_1', 'a_ed_1', 'a_op_1'])
 })
