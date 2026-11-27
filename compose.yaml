@@ -1,0 +1,17 @@
+services:
+  firebase-emulator:
+    build: docker/firebase-emulator
+    # .emulator-data/ がホストのユーザー所有になるよう、ホストの UID/GID で実行する
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    init: true
+    environment:
+      FIREBASE_PROJECT_ID: demo-sentai
+    volumes:
+      - .:/workspace
+    ports:
+      - "8080:8080" # Firestore
+      - "9099:9099" # Auth
+      - "4000:4000" # Emulator UI
+      - "9150:9150" # Firestore WebSocket（Emulator UI が使用）
+    # 終了時の保存（--export-on-exit）が途中で打ち切られないよう猶予を長めにする
+    stop_grace_period: 60s

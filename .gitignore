@@ -4,6 +4,10 @@ dist
 dist-ssr
 tmp/
 
+# Production backups (contain anonymous UIDs) and local emulator data
+backups/
+.emulator-data/
+
 # Runtime logs
 logs
 *.log

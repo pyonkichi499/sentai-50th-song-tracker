@@ -3,16 +3,27 @@ import path from 'node:path'
 import process from 'node:process'
 import { applicationDefault, cert, getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
+import { assertSeedTarget } from './lib/firestore-target.mjs'
 import { buildSeriesRecordsFromSongs, songsFromCsvFile } from './lib/song-data.mjs'
+import {
+  findIdentityChanges,
+  findSungDeletions,
+  formatIdentityChange,
+  parseIdListArg,
+} from './lib/song-identity.mjs'
 
 const serviceAccountPath = process.env.GOOGLE_APPLICATION_CREDENTIALS
 const projectId = process.env.FIREBASE_PROJECT_ID
 const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
+const allowChange = parseIdListArg(args, '--allow-change')
+const allowDelete = parseIdListArg(args, '--allow-delete')
 const dataPath = args.find((arg) => !arg.startsWith('-')) || 'data/戦隊カラオケリスト.csv'
 
-if (!projectId) {
-  console.error('Set FIREBASE_PROJECT_ID')
+try {
+  assertSeedTarget({ projectId, emulatorHost: process.env.FIRESTORE_EMULATOR_HOST })
+} catch (error) {
+  console.error(error.message)
   process.exit(1)
 }
 const absDataPath = path.resolve(dataPath)
@@ -81,6 +92,26 @@ const flushBatch = async () => {
 const expectedIds = new Set(songs.map((song) => song.id).filter(Boolean))
 const snapshot = await db.collection('songs').get()
 const existingSongIds = new Set(snapshot.docs.map((snapshotDoc) => snapshotDoc.id))
+
+// 書き込む前に、歌唱状況が別の曲に付け替わる・消える変更が無いか確認する（1件でもあれば何も書かずに終了）
+const existingById = new Map(snapshot.docs.map((snapshotDoc) => [snapshotDoc.id, snapshotDoc.data()]))
+const identityChanges = findIdentityChanges(existingById, songs, allowChange)
+const sungDeletions = findSungDeletions(existingById, songs, allowDelete)
+if (identityChanges.length > 0 || sungDeletions.length > 0) {
+  if (identityChanges.length > 0) {
+    console.error('既存 ID の曲が別の曲に変わります（ID のずれの可能性）。歌唱状況が別の曲に付け替わります:')
+    identityChanges.forEach((change) => console.error(`  ${formatIdentityChange(change)}`))
+    console.error('  意図した修正（曲名の誤字修正など）なら --allow-change=<id,...> を付けて再実行してください')
+  }
+  if (sungDeletions.length > 0) {
+    console.error('歌唱済みの曲が削除され、歌唱記録が失われます:')
+    sungDeletions.forEach(({ id, songTitle }) => console.error(`  ${id}: 「${songTitle}」`))
+    console.error('  意図した削除なら --allow-delete=<id,...> を付けて再実行してください')
+  }
+  console.error(`中止しました（${projectId} には何も書き込んでいません）`)
+  process.exit(1)
+}
+
 snapshot.docs.forEach((snapshotDoc) => {
   if (expectedIds.has(snapshotDoc.id)) {
     return
