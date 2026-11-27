@@ -3,7 +3,7 @@ import path from 'node:path'
 import vm from 'node:vm'
 
 const inputPath = process.argv[2]
-const outputPath = process.argv[3] || '.env.local'
+const outputPath = process.argv[3] || '.env.production.local'
 
 if (!inputPath) {
   console.error('Usage: node scripts/firebase-config-to-env.mjs <input-file> [output-file]')

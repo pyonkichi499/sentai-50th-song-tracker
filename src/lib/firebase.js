@@ -2,12 +2,12 @@ import { initializeApp } from 'firebase/app'
 import { ReCaptchaV3Provider, initializeAppCheck } from 'firebase/app-check'
 import { connectAuthEmulator, getAuth } from 'firebase/auth'
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
-import * as firebaseConfigModule from './firebase.web.config'
 
 let initialized = null
 
+// 接続先は Vite のモードごとの .env ファイルで決まる（development: .env.development / production: .env.production.local）
 function readFirebaseConfig() {
-  const envConfig = {
+  return {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
     projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
@@ -15,16 +15,6 @@ function readFirebaseConfig() {
     messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
   }
-
-  const moduleRecord = firebaseConfigModule
-  const fileConfig =
-    moduleRecord['firebaseWebConfig'] || moduleRecord['firebaseConfig'] || moduleRecord['default'] || {}
-
-  if (hasRequiredConfig(fileConfig)) {
-    return fileConfig
-  }
-
-  return envConfig
 }
 
 function hasRequiredConfig(config) {
@@ -39,7 +29,7 @@ export function initializeFirebaseClient() {
   const config = readFirebaseConfig()
   if (!hasRequiredConfig(config)) {
     throw new Error(
-      'Firebase config is missing. Set src/lib/firebase.web.config.js or VITE_FIREBASE_* in .env.local',
+      'Firebase config is missing. Set VITE_FIREBASE_* in .env.development (local) or .env.production.local (production)',
     )
   }
 
