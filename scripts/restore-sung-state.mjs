@@ -1,6 +1,7 @@
 // バックアップ（Firestore REST の songs レスポンス）から歌唱状況（sung / sungAt / sungBy）だけを復元する
 // 使い方:
 //   ローカル Emulator: npm run restore:sung:local -- backups/prod-XXXX/songs.json [--dry-run]
+//   開発用クラウド: npm run restore:sung:dev -- backups/prod-XXXX/songs.json [--dry-run]
 //   本番（緊急時のみ）: npm run restore:sung:prod -- backups/prod-XXXX/songs.json [--dry-run]
 import fs from 'node:fs'
 import process from 'node:process'
@@ -30,12 +31,13 @@ function describeState(state) {
   return state.sung ? `歌唱済み(${state.sungAt})` : '未歌唱'
 }
 
-async function confirmProduction() {
+// クラウド（dev / prod）へ書き込む前に、プロジェクト ID の手入力で確認する
+async function confirmCloudWrite() {
   if (!process.stdin.isTTY) {
-    fail('本番への書き込みには対話的な確認が必要です（端末から実行してください）。')
+    fail('クラウドへの書き込みには対話的な確認が必要です（端末から実行してください）。')
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout })
-  const answer = await rl.question(`本番 ${projectId} に書き込みます。続けるにはプロジェクトIDを入力してください: `)
+  const answer = await rl.question(`${target} ${projectId} に書き込みます。続けるにはプロジェクトIDを入力してください: `)
   rl.close()
   if (answer.trim() !== projectId) {
     fail('入力が一致しないため中止しました（何も書き込んでいません）。')
@@ -98,8 +100,8 @@ if (changes.length === 0) {
   console.log('[restore] 変更はありません（すでにバックアップと一致しています）')
   process.exit(0)
 }
-if (target === 'prod') {
-  await confirmProduction()
+if (target !== 'local') {
+  await confirmCloudWrite()
 }
 
 for (let i = 0; i < changes.length; i += MAX_BATCH_SIZE) {

@@ -36,24 +36,30 @@ export function assertEmulatorTarget({ projectId, emulatorHost }) {
 
 export const PRODUCTION_PROJECT_ID = 'sentai-50th-song-tracker'
 
-// 復元先の検査。local は demo- の Emulator のみ、prod は本番プロジェクトのみ（Emulator 設定が残っていたら拒否）
+// 本物の Firebase プロジェクト（クラウド）の復元先
+export const CLOUD_TARGET_PROJECTS = {
+  prod: PRODUCTION_PROJECT_ID,
+  dev: 'sentai-50th-song-tracker-dev',
+}
+
+// 復元先の検査。local は demo- の Emulator のみ、dev / prod は対応するプロジェクトのみ（Emulator 設定が残っていたら拒否）
 export function assertRestoreTarget({ target, projectId, emulatorHost }) {
   if (target === 'local') {
     assertEmulatorTarget({ projectId, emulatorHost })
     return
   }
-  if (target === 'prod') {
-    if (emulatorHost) {
-      throw new Error('--target=prod では FIRESTORE_EMULATOR_HOST を設定しないでください。')
-    }
-    if (projectId !== PRODUCTION_PROJECT_ID) {
-      throw new Error(
-        `--target=prod の FIREBASE_PROJECT_ID は ${PRODUCTION_PROJECT_ID} である必要があります（現在: ${projectId ?? '未設定'}）。`,
-      )
-    }
-    return
+  const expectedProjectId = CLOUD_TARGET_PROJECTS[target]
+  if (!expectedProjectId) {
+    throw new Error(`--target は local / dev / prod のいずれかを指定してください（現在: ${target}）。`)
   }
-  throw new Error(`--target は local か prod を指定してください（現在: ${target}）。`)
+  if (emulatorHost) {
+    throw new Error(`--target=${target} では FIRESTORE_EMULATOR_HOST を設定しないでください。`)
+  }
+  if (projectId !== expectedProjectId) {
+    throw new Error(
+      `--target=${target} の FIREBASE_PROJECT_ID は ${expectedProjectId} である必要があります（現在: ${projectId ?? '未設定'}）。`,
+    )
+  }
 }
 
 export function pickSungState(data) {

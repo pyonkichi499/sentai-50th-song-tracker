@@ -62,7 +62,14 @@ test('復元先 prod は本番プロジェクトかつ Emulator 設定なしの�
   assert.doesNotThrow(() => assertRestoreTarget(prod))
   assert.throws(() => assertRestoreTarget({ ...prod, emulatorHost: '127.0.0.1:8080' }), /FIRESTORE_EMULATOR_HOST/)
   assert.throws(() => assertRestoreTarget({ ...prod, projectId: 'sentai-50th-song-tracker-dev' }), /sentai-50th-song-tracker/)
-  assert.throws(() => assertRestoreTarget({ ...prod, target: 'production' }), /local か prod/)
+  assert.throws(() => assertRestoreTarget({ ...prod, target: 'production' }), /local \/ dev \/ prod/)
+})
+
+test('復元先 dev は開発用プロジェクトだけ許可し、本番 ID は拒否する', () => {
+  const dev = { target: 'dev', projectId: 'sentai-50th-song-tracker-dev', emulatorHost: undefined }
+  assert.doesNotThrow(() => assertRestoreTarget(dev))
+  assert.throws(() => assertRestoreTarget({ ...dev, projectId: 'sentai-50th-song-tracker' }), /sentai-50th-song-tracker-dev/)
+  assert.throws(() => assertRestoreTarget({ ...dev, emulatorHost: '127.0.0.1:8080' }), /FIRESTORE_EMULATOR_HOST/)
 })
 
 test('復元先 local は demo- の Emulator だけ許可する', () => {
