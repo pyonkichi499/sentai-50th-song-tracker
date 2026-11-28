@@ -102,6 +102,10 @@ input {
   margin-top: 2px;
 }
 
+.dev-badge {
+  color: #b91c1c;
+}
+
 .subtext {
   margin-top: 6px;
   color: #334155;
