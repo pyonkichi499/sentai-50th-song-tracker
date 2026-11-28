@@ -176,6 +176,16 @@ input {
   color: #b91c1c;
 }
 
+.formula-preview-item {
+  display: grid;
+  gap: 6px;
+}
+
+.formula-preview-count {
+  font-size: 0.95rem;
+  color: #92400e;
+}
+
 .progress-panel {
   display: grid;
   gap: 10px;
