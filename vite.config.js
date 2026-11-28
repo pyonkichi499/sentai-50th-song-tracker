@@ -25,6 +25,19 @@ function assertProductionEnv(env) {
   }
 }
 
+// 本番以外（Emulator 接続・開発用クラウド接続）ではタブのタイトル末尾に (dev) を付けて見分けられるようにする
+function devTitleSuffix(mode) {
+  return {
+    name: 'dev-title-suffix',
+    transformIndexHtml(html) {
+      if (mode === 'production') {
+        return html
+      }
+      return html.replace(/<\/title>/, ' (dev)</title>')
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   if (command === 'build' && mode === 'production') {
@@ -32,7 +45,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
-    plugins: [react()],
+    plugins: [react(), devTitleSuffix(mode)],
     build: {
       rollupOptions: {
         output: {
