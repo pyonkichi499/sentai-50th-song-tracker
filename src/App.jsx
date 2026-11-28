@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { FilterBar } from './components/FilterBar'
+import { Countdown } from './components/Countdown'
 import { Header } from './components/Header'
 import { ProgressBar } from './components/ProgressBar'
 import { SearchBox } from './components/SearchBox'
@@ -57,6 +58,7 @@ function App() {
           </p>
         </section>
       )}
+      {status !== 'connecting' && <Countdown remaining={total - sung} />}
       <ProgressBar total={total} sung={sung} />
       <FilterBar
         filter={filter}

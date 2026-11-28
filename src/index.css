@@ -122,6 +122,29 @@ input {
   letter-spacing: 0.02em;
 }
 
+.countdown-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 900;
+}
+
+.countdown-label {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+}
+
+.countdown-formula {
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 1.2rem;
+}
+
+.countdown-formula .katex-display {
+  margin: 0;
+}
+
 .progress-panel {
   display: grid;
   gap: 10px;

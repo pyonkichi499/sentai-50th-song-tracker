@@ -46,6 +46,9 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('/fuse.js/')) {
               return 'vendor-fuse'
             }
+            if (id.includes('/katex/')) {
+              return 'vendor-katex'
+            }
             if (id.includes('/react/') || id.includes('/react-dom/')) {
               return 'vendor-react'
             }
