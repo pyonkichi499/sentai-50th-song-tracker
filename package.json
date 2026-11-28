@@ -34,6 +34,7 @@
     "firestore:seed:prod:dry-run": "FIREBASE_PROJECT_ID=sentai-50th-song-tracker node scripts/upload-to-firestore.mjs data/songs.json --dry-run",
     "deploy:data:prod": "npm run data:check && npm run firestore:seed:prod",
     "deploy:app:prod": "npm run build && firebase deploy --project prod --only hosting,firestore:rules",
+    "deploy:app:dev": "vite build --mode dev && firebase deploy --project dev --only hosting",
     "local:prepare": "npm run data:convert:official && npm run data:check && npm run firestore:seed:local",
     "local:start": "vite --host",
     "local:start:fresh": "npm run local:prepare && npm run local:start",

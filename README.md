@@ -75,6 +75,9 @@ npm run local:start:fresh
 - `npm run release`
   - 検証（lint / テスト / 本番ビルド / データチェック）+ Hosting/Rules デプロイ（**画面のみ。データは同期しない**）
 
+- `npm run deploy:app:dev`
+  - 開発用プロジェクト（`.firebaserc` の `dev`）の Hosting に画面をデプロイ（`.env.dev.local` でビルド。**データ・ルールは触らない**）
+
 - `npm run deploy:data:prod`
   - データチェック + 本番 Firestore 同期（**データのみ**）
   - コミット済みの `data/songs.json` をそのまま使う（CSV からの再変換はしない）
