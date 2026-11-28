@@ -51,10 +51,15 @@ test('classifySeries returns expected bucket boundaries', () => {
     seriesType: 'extra',
     eraBucket: 'extra',
   })
-  assert.deepEqual(classifySeries(55), {
-    seriesId: 'series_55',
+  assert.deepEqual(classifySeries(56), {
+    seriesId: 'series_56',
     seriesType: 'extra',
     eraBucket: 'extra',
+  })
+  assert.deepEqual(classifySeries(57), {
+    seriesId: 'series_57',
+    seriesType: 'unknown',
+    eraBucket: 'unknown',
   })
 })
 

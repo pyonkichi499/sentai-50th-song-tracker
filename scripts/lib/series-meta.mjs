@@ -27,7 +27,7 @@ export function classifySeries(seriesNumberInput) {
   if (seriesNumber >= 43 && seriesNumber <= 49) {
     return { seriesId, seriesType: 'main', eraBucket: 'reiwa' }
   }
-  if (seriesNumber >= 50 && seriesNumber <= 55) {
+  if (seriesNumber >= 50 && seriesNumber <= 56) {
     return { seriesId, seriesType: 'extra', eraBucket: 'extra' }
   }
 

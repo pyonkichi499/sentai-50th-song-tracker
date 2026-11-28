@@ -145,7 +145,9 @@ npm run firestore:seed:prod -- --allow-delete=series_24_ed_5
   - `heisei_20c` (13-24)
   - `heisei_21c` (25-42)
   - `reiwa` (43-49)
-  - `extra` (50-55)
+  - `extra` (50-56)
+
+新しい戦隊番号を追加するときは `scripts/lib/series-meta.mjs` の範囲も更新する（範囲外は `unknown` となり、画面では「未分類」になる）。
 
 ### 読み補正フロー（任意）
 1. `npm run data:readings:extract`
