@@ -58,7 +58,7 @@ function App() {
           </p>
         </section>
       )}
-      {status !== 'connecting' && <Countdown remaining={total - sung} />}
+      {status !== 'connecting' && total > 0 && <Countdown remaining={total - sung} />}
       <ProgressBar total={total} sung={sung} />
       <FilterBar
         filter={filter}
