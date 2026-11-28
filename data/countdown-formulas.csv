@@ -1,0 +1,50 @@
+﻿episode,latex,note
+1,1010^0=1,1010は桐生戦兎の「せんと」から。0でない数の0乗は1
+2,F_{-n}=(-1)^{n+1}F_n=2\quad (n=3),フィボナッチ数の負の項
+3,\frac{2^n+1}{n^2}\in\mathbb{N}\ \text{となる最小の }n=3,
+4,\max_{G:\text{planar}}\chi(G)=4,四色定理（平面グラフの彩色数）
+5,\underset{n}{\arg\min}\ [\mathbb{S}_n\notin\{\text{solvable}\}]=5,可解でない対称群が初めて現れるn
+6,\frac{\pi^2}{\sum_{n=1}^{\infty}n^{-2}}=6,バーゼル問題 sum 1/n^2 = pi^2/6
+7,\max_{G:\text{torus}}\chi(G)=7,トーラス上のグラフの彩色数
+8,"\underset{n,\ z:\text{bilinear}}{\arg\max}\left[\sum_i x_i^2\sum_i y_i^2=\sum_i z_i^2\right]=8",双線形で表せる次元の最大（フルヴィッツ系）
+9,"x-y=1\ (x,y\in\{m^n\})\ \text{の解 }=9",3^2-2^3=1型（カタラン予想系）
+10,\sum_{n=1}^{\infty}\frac{1}{n^3(n+1)^3}+\pi^2\simeq 10,
+11,\left\lfloor 1.30637\cdots^{3^2}\right\rfloor=11,ミルズ定数
+12,-\frac{1}{\zeta(-1)}=12,ゼータ関数 zeta(-1) = -1/12
+13,\#\{\text{Archimedean solid}\}=13,アルキメデスの立体の個数
+14,"\underset{n:\text{even}}{\arg\min}\ [\forall x,\ \phi(x)\neq n]=14",ノントーシェント（オイラー関数で表せない最小の偶数）
+15,\arg\max\ [2^n-7=m^2]=15,ラマヌジャン–ナーゲル方程式系
+16,2\uparrow\uparrow 3=2^{2^2}=16,テトレーション
+17,F_2=2^{2^2}+1=17,フェルマー数
+18,\#\{\text{family of finite group}\}=18,有限単純群の族の数
+19,7\sqrt[3]{20}-\left(\sqrt[3]{\frac{5}{3}}-\sqrt[3]{\frac{2}{3}}\right)^6=19,
+20,e^{\pi}-\pi\simeq 20,ほぼ20になる近似
+21,"\underset{n}{\arg\min}\ [\forall x\ \exists i\le n,\ x+i\notin\{\text{harshad}\}]=21",ハーシャッド数系
+22,\frac{2143}{\pi^4}\simeq 22,ラマヌジャンの近似
+23,\sqrt{x-2\sqrt{x+2\sqrt{x+2\sqrt{x-\cdots}}}}=1+4\sqrt{3}\sin 20^\circ\ \text{の解 }x=23,入れ子平方根の方程式
+24,\sum_{n=1}^{N}n^2=m^2\ \text{となる }N=24,砲弾問題（四角錐数が平方数になる）
+25,(n-1)!+1=n^k\ \text{の解から }=25,
+26,\#\{\text{sporadic group}\}=26,散在型有限単純群の個数
+27,\#\{\text{exotic 7-sphere}\}=27,exoticのみの数え方で27（標準球面を含むと28）
+28,1+2+4+7+14=28,28は完全数
+29,"A(3,2)=A(2,A(2,A(2,1)))=29",アッカーマン関数
+30,\underset{n}{\arg\max}\ [\{\text{totative of }n\}\subset\{\text{prime}\}]=30,
+31,M_5=2^5-1=31,メルセンヌ数
+32,\#\{\text{crystal class}\}=32,結晶点群の数
+33,\sqrt{\frac{2\sqrt{2}\pi}{9}\sum_{n=0}^{\infty}\frac{(4n!)(1103+26390n)}{(4^n 99^n n!)}}=33,ラマヌジャンの円周率級数系
+34,\left\lceil\log_{10}\log_{10}\log_{10}Sk_1\right\rceil=34,スキューズ数
+35,\#\{\text{nontrivial knot}\mid C(L)\le 8\}=35,
+36,(1+2+3)^2=1^3+2^3+3^3=36,立方和の等式
+37,\underset{p:\text{prime}}{\arg\min}\ [p\notin\{\text{regular}\}]=37,最小の非正則素数
+38,M_{\text{MagicHexagon}}=38,magic hexagonの定数
+39,4\pi^2-\sum_{n=1}^{\infty}\frac{16}{n^2(n+1)^2(n+2)^2}=39,
+40,\underset{y}{\arg\min}\ [x^2-77y^2=1]=40,ペル方程式系
+41,"\underset{q}{\arg\max}\ [\forall n\le q-2,\ q^2+q+n=p]=41",オイラーの素数生成多項式系
+42,p(10)=42,分割数
+43,\left(\frac{1}{\pi}\ln 884736744\right)^2\simeq 43,
+44,!5=5!\sum_{k=0}^{5}\frac{(-1)^k}{k!}=44,劣階乗（完全順列の数）
+45,3^{2/\gamma}\simeq 45,gammaはオイラー・マスケローニ定数
+46,\sqrt[3]{3^3+36^3+37^3}=46,
+47,\arctan\left(\frac{1}{73}\right)+\arctan\left(\frac{1}{132}\right)=\arctan\left(\frac{1}{47}\right),arctanの加法から1/47
+48,"\underset{N}{\arg\min}\left[\forall n\ge N,\ \exists p\in\left(n,\frac{9n}{8}\right)\right]=48",素数の間隔（ベルトラン仮説の変形）系
+49,"6667^2=44448889,\ 667^2=444889,\ 67^2=4489,\ 7^2=49",先頭の6が1つずつ消え、最後に7^2=49が残る
