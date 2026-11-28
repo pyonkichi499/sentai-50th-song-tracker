@@ -2875,5 +2875,26 @@
     "songTitleReading": "すーぱーせんたい☆ひこうにんおうえんか",
     "seriesNameReading": "ひこうにんせんたいあきばれんじゃー しーずんつう",
     "artistReading": "ももいはるこ ふぃーちゃりんぐ やまがたゆきお あんど もじょ"
+  },
+  {
+    "id": "series_56_ed_1",
+    "seriesId": "series_56",
+    "seriesNumber": 56,
+    "seriesName": "ナンバーワン戦隊ゴジュウジャーVSブンブンジャー",
+    "seriesType": "extra",
+    "eraBucket": "extra",
+    "year": null,
+    "songTitle": "シンガロン! スーパー戦隊SONG",
+    "songType": "ED",
+    "songNumber": 1,
+    "variant": null,
+    "artist": "ささきいさお、堀江美都子、串田アキラ、影山ヒロノブ、高取ヒデアキ、遠藤正明、サイキックラバー、岩崎貴文、高橋秀幸、松原剛志、大西洋平、幡野智宏、吉田達彦、吉田仁美、つるの剛士、MORISAKI WIN、Wienners、金子みゆ",
+    "sung": false,
+    "sungAt": null,
+    "sungBy": [],
+    "videoUrl": null,
+    "songTitleReading": "しんがろん! すーぱーせんたいそんぐ",
+    "seriesNameReading": "なんばーわんせんたいごじゅうじゃーびーすぶんぶんじゃー",
+    "artistReading": "ささきいさお、ほりえみつこ、くしだあきら、かげやまひろのぶ、たかとりひであき、えんどうまさあき、さいきっくらばー、いわさきたかふみ、たかはしひでゆき、まつばらたけし、おおにしようへい、はたのともひろ、よしだたつひこ、よしだひとみ、つるのたけし、もりさき うぃん、うぃえんねあーるす、かねこみゆ"
   }
 ]
