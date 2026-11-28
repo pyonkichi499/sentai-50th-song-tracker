@@ -1,37 +1,6 @@
 import fs from 'node:fs'
+import { parseCsvRows } from '../../src/lib/csv.js'
 import { classifySeries } from './series-meta.mjs'
-
-function parseCsvLine(line) {
-  const result = []
-  let current = ''
-  let inQuotes = false
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index]
-
-    if (char === '"') {
-      const next = line[index + 1]
-      if (inQuotes && next === '"') {
-        current += '"'
-        index += 1
-      } else {
-        inQuotes = !inQuotes
-      }
-      continue
-    }
-
-    if (char === ',' && !inQuotes) {
-      result.push(current)
-      current = ''
-      continue
-    }
-
-    current += char
-  }
-
-  result.push(current)
-  return result.map((item) => item.trim())
-}
 
 function pickFirst(row, keys) {
   for (const key of keys) {
@@ -101,25 +70,10 @@ function toSongRecord(row, indexBySeriesType) {
 }
 
 export function songsFromCsvText(rawText) {
-  const lines = String(rawText ?? '')
-    .replace(/^\uFEFF/, '')
-    .split(/\r?\n/)
-    .filter((line) => line.trim().length > 0)
-
-  if (lines.length < 2) {
-    return []
-  }
-
-  const headers = parseCsvLine(lines[0])
   const indexBySeriesType = new Map()
 
-  return lines
-    .slice(1)
-    .map((line) => {
-      const values = parseCsvLine(line)
-      const row = Object.fromEntries(headers.map((header, index) => [header, values[index] || '']))
-      return toSongRecord(row, indexBySeriesType)
-    })
+  return parseCsvRows(rawText)
+    .map((row) => toSongRecord(row, indexBySeriesType))
     .filter(Boolean)
 }
 
